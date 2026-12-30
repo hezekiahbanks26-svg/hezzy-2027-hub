@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hezekiah's 2027 Plan &amp; Content Guide</title>
-  <meta name="description" content="Simple, clear 2027 plan, January posting guide, editing prompt, and to-do list for Hezekiah Bankoje." />
+  <title>Hezekiah — Record Your 12 January Videos</title>
+  <meta name="description" content="Focused step-by-step hub for recording and shipping your 12 January 2027 videos." />
   <style>
     :root {
       --bg: #F4F0E8;
-      --grid: rgba(198, 192, 180, 0.26);
+      --grid: rgba(198, 192, 180, 0.25);
       --card: #FFFFFF;
       --surface: #EFEAE0;
       --border: #DCD4C6;
@@ -17,8 +17,7 @@
       --primary: #C2593F;
       --primary-fg: #FFFFFF;
       --sage: #4E634A;
-      --amber: #9C6627;
-      --shadow: 0 1px 2px rgba(30, 27, 24, 0.04), 0 4px 14px rgba(30, 27, 24, 0.04);
+      --shadow: 0 1px 2px rgba(30, 27, 24, 0.04), 0 5px 16px rgba(30, 27, 24, 0.04);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
     }
@@ -34,8 +33,7 @@
       --primary: #E07053;
       --primary-fg: #141210;
       --sage: #8EA888;
-      --amber: #D9A15F;
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.22);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 6px 20px rgba(0, 0, 0, 0.22);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -52,331 +50,286 @@
       line-height: 1.55;
     }
 
-    .wrap { max-width: 920px; margin: 0 auto; padding: 22px 16px 60px; }
-    @media (min-width: 640px) { .wrap { padding: 34px 24px 68px; } }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 24px 16px 68px; }
+    @media (min-width: 640px) { .wrap { padding: 36px 24px 80px; } }
 
-    .topbar {
+    .header {
       display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 12px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
     }
-    .kicker {
-      margin: 0 0 4px;
-      font-size: 12px;
-      font-weight: 600;
+    .step-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--primary);
+      margin-bottom: 4px;
     }
-    h1 { margin: 0; font-size: 24px; letter-spacing: -0.025em; line-height: 1.2; }
-    @media (min-width: 640px) { h1 { font-size: 28px; } }
-    .lead { margin: 6px 0 0; font-size: 14px; color: var(--muted); max-width: 560px; }
+    h1 { margin: 0; font-size: 25px; letter-spacing: -0.025em; line-height: 1.18; }
+    @media (min-width: 640px) { h1 { font-size: 30px; } }
+    .sub { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
 
     .theme-btn {
       background: var(--card);
       color: var(--fg);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 13px;
-      font-size: 12.5px;
+      padding: 8px 12px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
     }
-    .theme-btn:hover { border-color: var(--primary); }
 
-    /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      white-space: nowrap;
-      padding: 16px 0 8px;
-      margin-bottom: 8px;
-      scrollbar-width: none;
+    /* Progress bar card */
+    .progress-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
     }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab-btn {
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 9px 16px;
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .progress-count { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
+    .progress-hint { font-size: 12.5px; color: var(--muted); }
+    .bar-bg {
+      width: 100%;
+      height: 10px;
       border-radius: 999px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.25s ease; }
+
+    /* Week heading */
+    .week-label {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 22px 0 10px;
+    }
+
+    /* Video recording card */
+    .v-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+    .v-card.recorded { opacity: 0.72; }
+    .v-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+    .v-check {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .v-toggle {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: var(--fg);
+      text-align: left;
+      padding: 0;
+      cursor: pointer;
+      font-family: var(--sans);
+    }
+    .v-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .v-title { font-size: 15px; font-weight: 600; line-height: 1.3; }
+    .v-card.recorded .v-title { text-decoration: line-through; }
+    .v-chevron { font-size: 12px; color: var(--muted); flex-shrink: 0; }
+
+    .v-body {
+      padding: 16px 18px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 13.5px;
+    }
+    .v-body.hidden { display: none; }
+
+    .lbl {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+    .script-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 15px;
+      font-size: 14px;
+      line-height: 1.65;
+      white-space: pre-line;
+      color: var(--fg);
+    }
+    .shot-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--fg);
       cursor: pointer;
     }
-    .tab-btn[data-active="true"] {
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary {
       background: var(--primary);
       border-color: var(--primary);
       color: var(--primary-fg);
     }
+    .btn-sage {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
 
-    .panel { display: none; flex-direction: column; gap: 16px; }
-    .panel.active { display: flex; }
+    /* Locked Stages Preview */
+    .locked-wrap {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .locked-card {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      opacity: 0.72;
+    }
+    .locked-title { font-size: 13.5px; font-weight: 600; }
+    .locked-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .lock-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
 
-    .card {
+    /* Unlocked Stages */
+    .unlocked-section {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .unlocked-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
       box-shadow: var(--shadow);
     }
-    @media (min-width: 640px) { .card { padding: 22px; } }
-    .card h2 { margin: 0 0 6px; font-size: 17px; letter-spacing: -0.015em; }
-    .card h3 { margin: 0 0 4px; font-size: 14.5px; }
-    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
-    .section-note { margin: 0 0 14px !important; font-size: 13px !important; color: var(--muted); }
-
-    .grid-3 { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 12px; }
-    @media (min-width: 720px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
-    .grid-2 { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 12px; }
-    @media (min-width: 680px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
-    .grid-4 { display: grid; gap: 10px; grid-template-columns: 1fr; margin-top: 12px; }
-    @media (min-width: 560px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 820px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
-
-    .box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 14px;
-    }
-    .step-num {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px 8px;
-      margin-bottom: 8px;
-    }
-    .box p { font-size: 13px; color: var(--muted); margin-top: 4px; }
-
-    .quick-stats {
+    .unlocked-card h2 { margin: 0 0 6px; font-size: 17px; }
+    .unlocked-card p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+    .mini-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .stat-tile {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 12px 14px;
-      cursor: pointer;
-      text-align: left;
-      color: var(--fg);
-      font-family: var(--sans);
-    }
-    .stat-tile:hover { border-color: var(--primary); }
-    .stat-tile .num { font-family: var(--mono); font-size: 19px; font-weight: 700; color: var(--primary); }
-    .stat-tile .lbl { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-
-    .intro-card {
-      width: 100%;
-      text-align: left;
-      background: var(--surface);
-      color: var(--fg);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 14px;
-      cursor: pointer;
-      font-family: var(--sans);
-    }
-    .intro-card:hover { border-color: var(--primary); }
-    .intro-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      grid-template-columns: 1fr;
       gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
     }
-    .copy-pill {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--primary);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .intro-body { font-size: 13px; color: var(--muted); white-space: pre-line; margin: 0; }
-
-    .week-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      white-space: nowrap;
-      padding-bottom: 2px;
-      margin-top: 10px;
-      scrollbar-width: none;
-    }
-    .week-row::-webkit-scrollbar { display: none; }
-    .week-btn {
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--fg);
-      cursor: pointer;
-    }
-    .week-btn[data-active="true"] {
-      background: var(--fg);
-      color: var(--bg);
-      border-color: var(--fg);
-    }
-
-    .progress-bar-bg {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      margin: 10px 0 4px;
-    }
-    .progress-bar-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.25s ease; }
-
-    /* Video cards */
-    .v-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .v-head {
-      width: 100%;
-      background: transparent;
-      color: var(--fg);
-      border: 0;
-      padding: 15px 17px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      text-align: left;
-      cursor: pointer;
-      font-family: var(--sans);
-    }
-    .v-head:hover { background: var(--surface); }
-    .v-meta { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
-    .v-meta strong { color: var(--primary); font-family: var(--mono); }
-    .v-title { font-size: 15px; font-weight: 600; }
-    .v-badge {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .v-body {
-      padding: 16px 17px 18px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-      font-size: 13.5px;
-    }
-    .v-body.hidden { display: none; }
-    .field-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-    .quote {
-      background: var(--surface);
-      border-left: 3px solid var(--primary);
-      padding: 10px 12px;
-      border-radius: 0 8px 8px 0;
-      font-size: 13.5px;
-      color: var(--fg);
-    }
-
-    .check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 10px 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 13px;
-      line-height: 1.4;
-      user-select: none;
-    }
-    .check-row input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
-    .done { text-decoration: line-through; opacity: 0.55; }
-
-    .btn-primary {
-      background: var(--primary);
-      color: var(--primary-fg);
-      border: 0;
-      border-radius: 9px;
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-ghost {
-      background: var(--surface);
-      color: var(--fg);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 13px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-ghost:hover, .btn-primary:hover { opacity: 0.9; }
-
-    select, input[type="text"] {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--fg);
-      font-size: 13px;
-      font-family: var(--sans);
-    }
-
-    pre.prompt {
-      margin: 0;
-      padding: 14px;
+    @media (min-width: 600px) { .mini-grid { grid-template-columns: repeat(2, 1fr); } }
+    .mini-item {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-family: var(--mono);
-      font-size: 12px;
-      line-height: 1.55;
-      white-space: pre-wrap;
-      max-height: 380px;
-      overflow-y: auto;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      user-select: none;
+    }
+    .check-label input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--primary); }
+    .done { text-decoration: line-through; opacity: 0.55; }
+
+    .banner-done {
+      background: var(--sage);
+      color: #FFFFFF;
+      border-radius: 13px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .banner-done strong { display: block; font-size: 16px; margin-bottom: 2px; }
 
     .footer {
-      margin-top: 28px;
-      padding-top: 16px;
+      margin-top: 32px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
-      font-size: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
       color: var(--muted);
       display: flex;
       flex-wrap: wrap;
@@ -390,382 +343,242 @@
       right: 20px;
       background: var(--fg);
       color: var(--bg);
-      padding: 10px 15px;
-      border-radius: 10px;
-      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 12.5px;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.18s ease;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="topbar">
+    <header class="header">
       <div>
-        <p class="kicker">@hezekiah.bankoje · Your 2027 Plan</p>
-        <h1>Simple 2027 Content &amp; Action Guide</h1>
-        <p class="lead">Everything we agreed on—in one clear page you can open from your phone anytime.</p>
+        <span class="step-tag">Step 1 of 3 · Current Focus</span>
+        <h1>Record Your 12 January Videos</h1>
+        <p class="sub">Nothing else matters until these 12 are recorded. Tap any video to read its script and check it off when done.</p>
       </div>
-      <button class="theme-btn" id="theme-btn" type="button">Dark Mode</button>
+      <button class="theme-btn" id="theme-btn" type="button">Dark</button>
     </header>
 
-    <nav class="tabs" aria-label="Main menu">
-      <button class="tab-btn" data-tab="start" data-active="true" type="button">Start Here</button>
-      <button class="tab-btn" data-tab="posts" data-active="false" type="button">What To Post (January)</button>
-      <button class="tab-btn" data-tab="prompt" data-active="false" type="button">Copy Editing Prompt</button>
-      <button class="tab-btn" data-tab="todo" data-active="false" type="button">To-Do List</button>
-    </nav>
-
-    <!-- TAB 1: START HERE -->
-    <section id="tab-start" class="panel active">
-      <div class="card">
-        <h2>How This Page Works (3 Simple Steps)</h2>
-        <p class="section-note">You don't need to remember everything from our chat. Just follow these 3 steps every week:</p>
-        <div class="grid-3">
-          <div class="box">
-            <span class="step-num">STEP 1</span>
-            <h3>Record 3 short videos</h3>
-            <p>Sit by a bright window once a week. Open <strong>What To Post (January)</strong> to see the exact topic, first sentence to say, and what to record on your phone.</p>
-          </div>
-          <div class="box">
-            <span class="step-num">STEP 2</span>
-            <h3>Paste 1 prompt to your AI editor</h3>
-            <p>Open <strong>Copy Editing Prompt</strong>, pick the video you just filmed, tap <strong>Copy Prompt</strong>, and paste it into your video editing chat. It makes the video, short clip, carousel, and captions for you.</p>
-          </div>
-          <div class="box">
-            <span class="step-num">STEP 3</span>
-            <h3>Post &amp; tick it off</h3>
-            <p>Share the pieces on <strong>Instagram, Facebook, LinkedIn, and X</strong>. Check things off as you finish them—your ticks stay saved on this phone or laptop.</p>
-          </div>
-        </div>
-
-        <div class="quick-stats">
-          <button class="stat-tile" type="button" data-jump="posts">
-            <div class="num" id="stat-posts">0 / 48</div>
-            <div class="lbl">January posts completed → Open posting guide</div>
-          </button>
-          <button class="stat-tile" type="button" data-jump="todo">
-            <div class="num" id="stat-todo">0 / 0</div>
-            <div class="lbl">To-do items completed → Open to-do list</div>
-          </button>
-        </div>
+    <div class="progress-card">
+      <div class="progress-top">
+        <span class="progress-count" id="rec-count">0 / 12 recorded</span>
+        <span class="progress-hint" id="rec-hint">Next steps unlock at 12 / 12</span>
       </div>
+      <div class="bar-bg"><div class="bar-fill" id="rec-bar"></div></div>
+    </div>
 
-      <div class="card">
-        <h2>What To Focus On In 2027</h2>
-        <p class="section-note">Don't start new random projects. Stick to these 3 things all year:</p>
-        <div class="grid-3">
-          <div class="box">
-            <h3>1. NFC Business Cards</h3>
-            <p><strong>Goal: Make money.</strong> Start talking about it in January before you order the cards late Jan. Aim to sell your first 20–25 cards to make your money back, then pitch small businesses staff ID badges.</p>
-          </div>
-          <div class="box">
-            <h3>2. Your Lysn App</h3>
-            <p><strong>Goal: Show you build real apps.</strong> Release your <span style="font-family:var(--mono);">v1.0.17</span> update on Jan 1 and keep improving it slowly for yourself. Share short screen recordings online as proof of your skill.</p>
-          </div>
-          <div class="box">
-            <h3>3. Client Work</h3>
-            <p><strong>Goal: Steady income.</strong> Keep your best content clients to pay the bills, and slowly drop stressful, low-paying one-off jobs as your monthly clients grow.</p>
-          </div>
-        </div>
-      </div>
+    <div id="done-banner"></div>
 
-      <div class="card">
-        <h2>How To Introduce Yourself (Tap Any Box To Copy)</h2>
-        <p class="section-note">Use <strong>Creative Producer &amp; Builder</strong>. Don't list 5 different job titles.</p>
-        <div class="grid-2" id="intro-list"></div>
-      </div>
+    <!-- Main focus: 12 videos -->
+    <main id="videos-wrap"></main>
 
-      <div class="card">
-        <h2>Your Website: <span style="font-family:var(--mono);">hezekiahbankoje.com</span></h2>
-        <p class="section-note">Put this one link in your bio everywhere. Keep the NFC product on its own separate short domain once you order cards in late January.</p>
-        <div class="grid-4">
-          <div class="box"><h3>Home Page</h3><p>Who you are in one line, plus links to your services, Lysn, and NFC waitlist.</p></div>
-          <div class="box"><h3>/work</h3><p>Simple list of how people can hire you for content and design.</p></div>
-          <div class="box"><h3>/cards</h3><p>Temporary waitlist page for your NFC cards during January.</p></div>
-          <div class="box"><h3>/lysn</h3><p>Short page showing off your Lysn app as you update it.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: WHAT TO POST -->
-    <section id="tab-posts" class="panel">
-      <div class="card">
-        <h2>January 2027 Posting Plan</h2>
-        <p class="section-note">Assumes you are starting from zero with nothing pre-made. There are <strong>12 videos total (3 per week)</strong>. Your editing AI turns each video into <strong>4 posts</strong> (Main video, Short clip, Carousel, Captions).</p>
-        <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted);">
-          <span>January progress</span>
-          <strong id="jan-pct" style="font-family:var(--mono); color:var(--fg);">0% done</strong>
-        </div>
-        <div class="progress-bar-bg"><div class="progress-bar-fill" id="jan-bar"></div></div>
-
-        <div class="week-row" id="week-row">
-          <button class="week-btn" data-week="all" data-active="true" type="button">All 12 Videos</button>
-          <button class="week-btn" data-week="1" data-active="false" type="button">Week 1 (Jan 4–10)</button>
-          <button class="week-btn" data-week="2" data-active="false" type="button">Week 2 (Jan 11–17)</button>
-          <button class="week-btn" data-week="3" data-active="false" type="button">Week 3 (Jan 18–24)</button>
-          <button class="week-btn" data-week="4" data-active="false" type="button">Week 4 (Jan 25–31)</button>
-        </div>
-      </div>
-
-      <div id="video-list" style="display:flex; flex-direction:column; gap:11px;"></div>
-    </section>
-
-    <!-- TAB 3: COPY PROMPT -->
-    <section id="tab-prompt" class="panel">
-      <div class="card" style="display:flex; flex-direction:column; gap:14px;">
-        <div>
-          <h2>Copy Prompt For Your Video Editing AI</h2>
-          <p class="section-note" style="margin-bottom:0 !important;">After you film a video and drop it in your Drive inbox folder, choose the video below, tap <strong>Copy Prompt</strong>, and paste it into your <strong>Personal Brand Studio</strong> editing chat.</p>
-        </div>
-
-        <div class="grid-2" style="margin-top:0;">
-          <label style="font-size:12.5px; font-weight:600;">
-            <div style="margin-bottom:5px;">1. Choose which video you filmed</div>
-            <select id="prompt-select"></select>
-          </label>
-          <label style="font-size:12.5px; font-weight:600;">
-            <div style="margin-bottom:5px;">2. Folder name in your Drive inbox</div>
-            <input id="prompt-folder" type="text" style="font-family:var(--mono);" />
-          </label>
-        </div>
-
-        <div>
-          <button class="btn-primary" id="copy-prompt-btn" type="button">Copy Prompt</button>
-        </div>
-
-        <pre class="prompt" id="prompt-text"></pre>
-      </div>
-    </section>
-
-    <!-- TAB 4: TO-DO LIST -->
-    <section id="tab-todo" class="panel">
-      <div class="card">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-          <div>
-            <h2>Your To-Do List</h2>
-            <p class="section-note" style="margin-bottom:0 !important;">Tick items off as you finish them. Checkmarks are saved right inside this browser on your device.</p>
-          </div>
-          <button class="btn-ghost" id="reset-btn" type="button">Clear All Ticks</button>
-        </div>
-      </div>
-
-      <div id="todo-groups" class="grid-2" style="margin-top:0;"></div>
-
-      <div class="card">
-        <h2>The Rest of 2027 (Big Picture)</h2>
-        <div class="grid-4">
-          <div class="box"><h3>Jan – Mar</h3><p>Post consistently, ship Lysn <span style="font-family:var(--mono);">v1.0.17</span>, buy 200 NFC cards late Jan, and sell the first 20–25 cards to break even.</p></div>
-          <div class="box"><h3>Apr – Jun</h3><p>Build the simple NFC attendance dashboard &amp; phone scanner for 1–2 pilot businesses. Keep improving Lysn slowly.</p></div>
-          <div class="box"><h3>Jul – Sep</h3><p>Grow to 5–15 paying businesses on monthly NFC plans. Let go of stressful, low-paying one-off client gigs.</p></div>
-          <div class="box"><h3>Oct – Dec</h3><p>Buy your own card printer only from profits. Review which posts brought the best clients and do more of that.</p></div>
-        </div>
-      </div>
-    </section>
+    <!-- Locked OR Unlocked next steps -->
+    <section id="next-stages"></section>
 
     <footer class="footer">
-      <span>@hezekiah.bankoje · Simple 2027 Guide</span>
-      <span>Note: Checkmarks save locally in the browser you use.</span>
+      <span>@hezekiah.bankoje · January 2027</span>
+      <span>Progress saves automatically in this browser</span>
     </footer>
   </div>
 
   <div class="toast" id="toast">Copied!</div>
 
   <script>
-    const INTROS = [
-      {
-        name: 'Casual (Friends or meeting someone)',
-        text: "I'm a creative producer and builder. Basically, I help founders and brands look sharp online with content and design—and on the side, I build my own apps and tech products."
-      },
-      {
-        name: 'To a potential client',
-        text: "I'm a creative producer and content partner. You focus on your work and your ideas—I handle the strategy, visuals, and edits so you can show up online consistently without the stress."
-      },
-      {
-        name: 'To someone in tech / startups',
-        text: "I sit between brand design and product building. I produce content systems for brands, and I also design and ship my own mobile apps and smart-card tools."
-      },
-      {
-        name: 'Your Bio (Instagram, Facebook, LinkedIn, X)',
-        text: "Creative Producer & Builder\nHelping founders & brands Create. without the friction.\nBuilding Lysn + smart tools in the open.\nhezekiahbankoje.com"
-      }
-    ];
-
     const VIDEOS = [
       {
-        id: 'Video 1', week: 1, day: 'Mon Jan 4', len: '45–55 sec',
+        num: 1, week: 'Week 1 · 3 Videos', len: '45–55 sec',
         title: 'Stop Building in the Dark',
-        folder: '2027-01-04_stop-building-in-the-dark',
-        about: 'Honest video about how easy it is to make other people look good online while hiding your own work in drafts.',
-        firstLine: '“My whole job is making other people’s brands and apps look good—while keeping myself completely invisible.”',
-        film: 'Film yourself sitting at your desk by a window. Add 10 seconds of your hands typing and 10 seconds opening your laptop or notebook.',
-        ending: 'Follow along for the process.'
+        folder: 'Video_01_stop-building-in-the-dark',
+        shots: 'Sit at your desk by a bright window. Film 10 sec of your hands typing and 10 sec opening your laptop or notebook.',
+        script: `My whole job is making other people’s brands, apps, and content look good—while keeping myself completely invisible. And honestly, it’s becoming a problem.
+
+When you’re naturally low-key and work behind a screen, it’s way too easy to hide there. You ship everybody else’s ideas on deadline, and leave your own projects sitting in drafts because you’re still tweaking the layout or waiting until it’s ready.
+
+You tell yourself that if your craft is good enough, the right opportunities will just find you. They won’t.
+
+Most of the builders winning right now aren’t twice as talented as you—they just stopped hiding and started letting people see their process in real time.
+
+So if you’ve been creating for everyone else while sitting on your own unfinished work, this is your sign to stop over-editing and hit post. Follow along if you’re done building in the dark.`
       },
       {
-        id: 'Video 2', week: 1, day: 'Wed Jan 6', len: '40–50 sec',
+        num: 2, week: 'Week 1 · 3 Videos', len: '40–50 sec',
         title: 'One Simple Title for What I Do',
-        folder: '2027-01-06_what-i-do',
-        about: 'So new followers instantly understand you: you are a Creative Producer & Builder.',
-        firstLine: '“Whenever people ask what I do, I used to list five different skills. Now I just keep it simple.”',
-        film: 'Talk straight to the camera near a window. Add quick clips of you holding your phone camera, opening a design, or writing notes.',
-        ending: 'Follow along or check hezekiahbankoje.com.'
+        folder: 'Video_02_what-i-do',
+        shots: 'Calm talking-head near window. Add quick clips of holding your phone camera, opening a design file, and writing notes.',
+        script: `Whenever people ask what I do for a living, I used to list five different skills—design, video, strategy, apps, content. And you could literally watch them get confused.
+
+So going into this year, I’m keeping it simple: I’m a creative producer and builder.
+
+The creative producer side means I help founders and brands show up online with clean content, visuals, and systems—without the stress. The builder side means I design and build my own apps and smart tools on the side.
+
+One simple sentence covers all of it: I turn ideas into things that look good, sound human, and actually work. Follow along—or check hezekiahbankoje.com.`
       },
       {
-        id: 'Video 3', week: 1, day: 'Fri Jan 8', len: '55–70 sec',
+        num: 3, week: 'Week 1 · 3 Videos', len: '55–70 sec',
         title: 'I Built My Own Companion App (Lysn)',
-        folder: '2027-01-08_meet-lysn',
-        about: 'Proof that you actually build real software—show your calm voice-first app Lysn.',
-        firstLine: '“I got tired of loud productivity apps, so I started building a calm voice-first companion for myself.”',
-        film: 'Hold your phone while talking. Add a 20–30 second screen recording tapping the mascot, switching its style, and showing a home-screen widget.',
-        ending: 'Follow along as I improve it slowly.'
+        folder: 'Video_03_meet-lysn',
+        shots: 'Hold your phone while talking. Add a 20–30 sec screen recording tapping the mascot, switching its style, and showing a home-screen widget.',
+        script: `I got tired of loud, stressful productivity apps—so I started building a calm voice-first companion for myself. It’s called Lysn.
+
+Instead of filling out ten forms every day, I just talk to it. It turns voice notes into tasks, reminders, journal entries, and even logs water, meals, and sleep. I even added five clean Android home-screen widgets and a little animated companion you can style.
+
+I’m not rushing to turn this into a big noisy startup. I’m upgrading it slowly, wave by wave, for myself first—and sharing the process in the open so you can see how real apps get built.
+
+Follow along as I keep shipping new updates.`
       },
       {
-        id: 'Video 4', week: 2, day: 'Mon Jan 11', len: '60–75 sec',
+        num: 4, week: 'Week 2 · 3 Videos', len: '60–75 sec',
         title: 'Starting an NFC Card Business on ~₦250k',
-        folder: '2027-01-11_nfc-math',
-        about: 'Start talking about your NFC smart cards BEFORE you buy them. Show the simple break-even math.',
-        firstLine: '“I haven’t bought the cards yet, but here’s the exact math behind the smart-card business I’m launching.”',
-        film: 'Write the math on a piece of paper while filming (200 cards → sell 20–25 to break even → 175 left). Add a simple card mockup on screen.',
-        ending: 'DM “CARD” for early access or “PILOT” for your business team.'
+        folder: 'Video_04_nfc-math',
+        shots: 'Write the math on paper while filming (200 cards → 20–25 to break even → 175 left). Show a simple digital card mockup on your phone.',
+        script: `I haven’t even bought the stock yet—but here’s the exact math behind the smart-card business I’m launching late January.
+
+The plan is simple: start with 200 NFC business cards across four tiers—glossy white, matte black, wood, and metal hybrid. That puts total startup cost around ₦245k to ₦410k depending on ads and printing.
+
+Here’s the smart part: I’m only printing 20 to 25 sample cards upfront. The other 175 stay completely blank until someone pays.
+
+Selling just the first 20 to 25 cards pays back the whole startup cost—leaving 175 cards plus recurring B2B staff badge software as profit.
+
+If you want one from the first batch, DM me “CARD.” If you run a small business and want to test staff badges, DM “PILOT.”`
       },
       {
-        id: 'Video 5', week: 2, day: 'Wed Jan 13', len: '55–65 sec',
+        num: 5, week: 'Week 2 · 3 Videos', len: '55–65 sec',
         title: 'Skills That Matter More Than Degrees in 2027',
-        folder: '2027-01-13_skills-over-degrees',
-        about: 'Helpful post for professionals and creatives: practical AI use, clear thinking, and showing real work matter most.',
-        firstLine: '“Paper degrees are losing weight fast—here are the practical skills actually moving the needle this year.”',
-        film: 'Sit cleanly in front of the camera. Film a short clip writing 3–4 bullet points in a notebook.',
-        ending: 'Save this post and tell me which skill you are building.'
+        folder: 'Video_05_skills-over-degrees',
+        shots: 'Clean chest-up shot. Add a quick clip writing 3–4 short bullet points in a notebook.',
+        script: `Paper degrees are losing weight fast heading into the next few years—and honestly, if you actually know your craft, that’s good news.
+
+What employers and clients care about now is simple: what can you actually do, and where is the proof you’ve done it?
+
+If you want to stay ahead in 2027, keep four skills close:
+One, practical AI literacy—knowing how to use AI as a real tool, not a shortcut for thinking.
+Two, systems thinking—seeing how the pieces connect.
+Three, creative judgment—taste still matters.
+And four, visible proof of work.
+
+Save this post—and let me know which one you’re doubling down on this quarter.`
       },
       {
-        id: 'Video 6', week: 2, day: 'Fri Jan 15', len: '45–55 sec',
+        num: 6, week: 'Week 2 · 3 Videos', len: '45–55 sec',
         title: 'Stop Over-Polishing Your Drafts',
-        folder: '2027-01-15_stop-over-polishing',
-        about: 'Relatable reminder that tweaking fonts and captions feels productive, while posting is how opportunities actually find you.',
-        firstLine: '“Tweaking fonts and rewriting drafts feels like work—until a whole month passes and nobody saw it.”',
-        film: 'Casual talking-head shot. Add a 10-second screen recording renaming a “Drafts” or “Final_v3” folder.',
-        ending: 'Send this to a friend sitting on a draft.'
+        folder: 'Video_06_stop-over-polishing',
+        shots: 'Casual talking-head shot. Add a 10-second screen recording renaming a “Drafts” or “Final_v3” folder.',
+        script: `Tweaking fonts and rewriting drafts feels like work—until a whole month passes and nobody actually saw what you made.
+
+I catch myself doing this all the time. You spend three days adjusting spacing, changing a caption twice, renaming the folder “Final_v3”—and it feels super productive.
+
+But perfection is just a polite way to avoid hitting post. Nobody can hire you, buy from you, or collaborate with you off a folder sitting on your laptop.
+
+Good work out in the world beats a masterpiece hiding in your drafts. Put it out, learn from real feedback, and polish the next one.
+
+Send this to a friend who’s been sitting on a draft.`
       },
       {
-        id: 'Video 7', week: 3, day: 'Mon Jan 18', len: '45–60 sec',
+        num: 7, week: 'Week 3 · 3 Videos', len: '45–60 sec',
         title: '3 Mistakes People Make With NFC Cards',
-        folder: '2027-01-18_nfc-mistakes',
-        about: 'Builds trust before your cards arrive: iPhone-ready chips (NTAG215), why solid metal blocks taps, and editable short links.',
-        firstLine: '“Before you order NFC cards for yourself or your staff, here are three mistakes that quietly break them.”',
-        film: 'Desk shot counting through the 3 points. Show a simple phone screen mockup of a digital business card opening.',
-        ending: 'DM “CARD” to join the first batch list.'
+        folder: 'Video_07_nfc-mistakes',
+        shots: 'Desk shot counting through 3 points calmly. Show a simple phone screen mockup of a digital business card opening.',
+        script: `Before you order NFC smart cards for yourself or your staff, here are three mistakes that quietly ruin them.
+
+Number one: buying the wrong chip. Always use NTAG215 so it taps natively on both iPhones and Androids. Avoid MIFARE Classic—iPhones won’t background-tap it.
+
+Number two: ordering 100% solid metal cards. Solid metal blocks radio signals completely. If you want a metal look, buy a metal-front, PVC-back hybrid.
+
+Number three: hardcoding your contact info onto the chip. Never do that. Write one short, editable link instead—so if your phone number or role changes, you update it online without reprinting the card.
+
+Our first batch lands late January. DM “CARD” if you want early access.`
       },
       {
-        id: 'Video 8', week: 3, day: 'Wed Jan 20', len: '55–70 sec',
+        num: 8, week: 'Week 3 · 3 Videos', len: '55–70 sec',
         title: 'How I Use AI Without Sounding Like a Robot',
-        folder: '2027-01-20_ai-human-voice',
-        about: 'Shows founders you have real taste—you write down your own voice and banned phrases so AI doesn’t sound fake.',
-        firstLine: '“Most AI captions expose themselves in the first sentence. Here’s how I keep my voice sounding human.”',
-        film: 'Sit at your laptop. Add a 10-second screen recording scrolling a clean document of your voice rules.',
-        ending: 'Save this for when you build your own brand guide.'
+        folder: 'Video_08_ai-human-voice',
+        shots: 'At your laptop. Add a 10-second screen recording scrolling a simple “Say this / Never say this” brand document.',
+        script: `Most AI captions expose themselves in the very first sentence. You’ve seen them—“delve into,” “unlock your potential,” “elevate your brand,” “10X your growth.”
+
+The problem isn’t AI. The problem is asking AI to sound like you without ever telling it who you are.
+
+What I do instead is simple: I keep one short brand document with my actual tone, real phrases I use, and a strict list of words to never touch.
+
+AI shouldn’t invent your voice—it should multiply your taste. Write your rules down first, and your content will still sound human.
+
+Save this for the next time you build a brand guide.`
       },
       {
-        id: 'Video 9', week: 3, day: 'Fri Jan 22', len: '45–60 sec',
+        num: 9, week: 'Week 3 · 3 Videos', len: '45–60 sec',
         title: 'Why Calm, Clean Editing Wins in 2027',
-        folder: '2027-01-22_calm-editing',
-        about: 'Attracts serious founders who hate loud, flashing subtitles and want clean, natural videos.',
-        firstLine: '“Not every video needs flashing captions and three sound effects per second to hold attention.”',
-        film: 'Well-lit talking-head shot. Add a quick clip showing a raw unedited video next to your clean final edit.',
-        ending: 'DM me if you want calm, natural content for your brand.'
+        folder: 'Video_09_calm-editing',
+        shots: 'Well-lit natural shot. Add a quick clip showing a raw unedited video next to your clean final edit.',
+        script: `Not every video needs flashing captions and three sound effects every second to hold attention.
+
+When your audience is founders, professionals, and real buyers, loud gimmicky editing actually pushes them away. They just want clarity and honesty.
+
+Here’s what makes calm editing work: warm natural skin tones, clean readable captions, subtle music that stays out of the way, and keeping short natural pauses so the voice still sounds like a real human.
+
+When the idea is strong, you don’t have to shout it.
+
+DM me if you want calm, natural content built for your brand.`
       },
       {
-        id: 'Video 10', week: 4, day: 'Mon Jan 25', len: '50–65 sec',
+        num: 10, week: 'Week 4 · 3 Videos', len: '50–65 sec',
         title: 'How 1 Weekly Shoot Becomes 45+ Posts',
-        folder: '2027-01-25_one-shoot-45-posts',
-        about: 'Show the exact system you just used all month—this naturally makes busy founders want to hire you.',
-        firstLine: '“You don’t need to film every single day to stay consistent across four platforms. Here’s how I do it.”',
-        film: 'Desk shot plus a 15-second screen recording showing your finished January folder and your 4 social profiles.',
-        ending: 'DM “SYSTEM” if you want this built around your schedule.'
+        folder: 'Video_10_one-shoot-45-posts',
+        shots: 'Desk shot plus a 15-second screen recording showing your finished January folder and your 4 social profiles.',
+        script: `You don’t need to film every single day to stay consistent across Instagram, Facebook, LinkedIn, and X. Here’s the exact math I use.
+
+Record just three short videos in one 90-minute session each week. That’s twelve videos for the whole month.
+
+Now turn every single video into four pieces: the main vertical video, one short highlight clip, a swipeable carousel with a LinkedIn PDF, and clean written captions for all four apps.
+
+Twelve videos times four pieces equals forty-eight posts a month—from just one calm weekly shoot.
+
+DM “SYSTEM” if you want this built around your schedule.`
       },
       {
-        id: 'Video 11', week: 4, day: 'Wed Jan 27', len: '50–65 sec',
+        num: 11, week: 'Week 4 · 3 Videos', len: '50–65 sec',
         title: 'Why Proof of Work Beats Your CV',
-        folder: '2027-01-27_proof-of-work',
-        about: 'Wraps up the month: letting people see what you make gives you way more leverage than a resume.',
-        firstLine: '“Anyone can list skills on a CV. Letting strangers watch you think and build is much harder to fake.”',
-        film: 'Calm chest-up shot. Add a quick screen recording scrolling your profile grid, LinkedIn, or website.',
-        ending: 'Follow along for what I’m building in February.'
+        folder: 'Video_11_proof-of-work',
+        shots: 'Calm chest-up shot. Add a quick screen recording scrolling your profile grid, LinkedIn, or hezekiahbankoje.com.',
+        script: `Anyone can list skills on a CV. Letting strangers watch you think, design, and build over time is way harder to fake.
+
+That’s the real advantage of sharing your process online—even if you’re naturally quiet. You don’t need to chase viral trends or shout for attention.
+
+You just need a clean, searchable trail of real work. One project note, one short screen recording, one honest lesson at a time.
+
+In 2027, that trail opens doors long before your resume ever gets opened. Follow along for what I’m building next month.`
       },
       {
-        id: 'Video 12', week: 4, day: 'Fri Jan 29', len: '50–65 sec',
+        num: 12, week: 'Week 4 · 3 Videos', len: '50–65 sec',
         title: '3 Ways to Work With Me + 2 NFC Pilot Spots',
-        folder: '2027-01-29_work-with-me',
-        about: 'Calm, zero-pressure invite at the end of the month for content clients and 2 small businesses to test your NFC staff badges.',
-        firstLine: '“If you’ve been watching this month and want help with your content—or want to test our staff badges—here’s how.”',
-        film: 'Warm, direct eye contact. Show a simple list of your offers or your NFC card mockup for 10 seconds.',
-        ending: 'DM “CREATE” for content help or “PILOT” for staff badges.'
+        folder: 'Video_12_work-with-me',
+        shots: 'Warm direct eye contact. Show a simple list of your offers or your NFC card mockup for 10 seconds.',
+        script: `If you’ve been watching this month and want to work together—here are the three simple ways I help.
+
+First, a Content Reset: we lock in your brand voice, content pillars, and a clear 30-day plan.
+Second, a Monthly Content Engine: you talk and record—I handle the editing, carousels, and captions.
+Third, On-Location Coverage: capturing real workdays and events cleanly on phone.
+
+And on the builder side, I’m opening two small-business pilot spots to test our new NFC staff badges and attendance system.
+
+No pressure—just DM “CREATE” for content, or “PILOT” for staff badges. Details at hezekiahbankoje.com.`
       }
     ];
 
-    const OUTPUTS = [
-      { key: 'main', label: 'Main video posted (IG & FB)' },
-      { key: 'clip', label: 'Short clip posted (Trial / X)' },
-      { key: 'carousel', label: 'Carousel posted (IG / FB / LI)' },
-      { key: 'text', label: 'Captions & post text done' }
-    ];
-
-    const TODOS = [
-      {
-        id: 'first',
-        title: 'Do First (Before Mon Jan 4)',
-        items: [
-          'Update your bio on Instagram, Facebook, LinkedIn, and X',
-          'Add simple /work and /cards waitlist pages to hezekiahbankoje.com',
-          'Pick one easy way to collect NFC interest (WhatsApp link or DM “CARD”)',
-          'Rotate any old API keys before putting your 2027-life-hub site live'
-        ]
-      },
-      {
-        id: 'lysn',
-        title: 'Lysn App (January 1)',
-        items: [
-          'Check that the pending Supabase migration is live',
-          'Commit & push your 4 local Phase 5 files on Jan 1 to build v1.0.17',
-          'Test that instant OTA updates work so you don’t burn APK builds',
-          'Fix midnight date rollover for UTC+1 and tidy up the Inbox'
-        ]
-      },
-      {
-        id: 'nfc',
-        title: 'NFC Smart Cards (January)',
-        items: [
-          'Pick a short, clean brand name for the NFC cards (separate from your name)',
-          'Buy that short .com domain before printing or encoding any chips',
-          'Confirm supplier has NTAG215 chips (NOT MIFARE Classic) and hybrid metal cards',
-          'Find 1 local ID card printer and 1 laser engraver',
-          'Order the 200-card batch late January (only print 20–25 sample cards first)'
-        ]
-      },
-      {
-        id: 'weekly',
-        title: 'Weekly Content Habit',
-        items: [
-          'Week 1: Record Videos 1–3 in one 90-minute session',
-          'Week 2: Record Videos 4–6 (include simple paper math for Video 4)',
-          'Week 3: Record Videos 7–9 (include quick laptop screen recordings)',
-          'Week 4: Record Videos 10–12 (end with your calm offer invite)'
-        ]
-      }
-    ];
-
-    const STORE = 'hezzy_simple_2027_v2';
-    const THEME = 'hezzy_simple_theme';
-    let data = { posts: {}, todos: {} };
+    const STORE = 'hezzy_focus_jan2027_v3';
+    const THEME = 'hezzy_focus_theme';
+    let state = { recorded: {}, posted: {} };
     try {
       const s = JSON.parse(localStorage.getItem(STORE) || '{}');
-      data = { posts: s.posts || {}, todos: s.todos || {} };
+      state = { recorded: s.recorded || {}, posted: s.posted || {} };
     } catch (_) {}
 
-    function persist() {
-      try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (_) {}
-      refreshCounts();
+    function save() {
+      try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (_) {}
+      renderAll();
     }
 
     function toast(msg) {
@@ -785,213 +598,196 @@
 
     // Theme
     const themeBtn = document.getElementById('theme-btn');
-    function setTheme(dark) {
+    function applyTheme(dark) {
       document.documentElement.classList.toggle('dark', dark);
-      themeBtn.textContent = dark ? 'Light Mode' : 'Dark Mode';
+      themeBtn.textContent = dark ? 'Light' : 'Dark';
     }
-    try { setTheme(localStorage.getItem(THEME) === 'dark'); } catch (_) {}
+    try { applyTheme(localStorage.getItem(THEME) === 'dark'); } catch (_) {}
     themeBtn.addEventListener('click', () => {
-      const dark = !document.documentElement.classList.contains('dark');
-      setTheme(dark);
-      try { localStorage.setItem(THEME, dark ? 'dark' : 'light'); } catch (_) {}
+      const next = !document.documentElement.classList.contains('dark');
+      applyTheme(next);
+      try { localStorage.setItem(THEME, next ? 'dark' : 'light'); } catch (_) {}
     });
 
-    // Tabs
-    function openTab(name) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.dataset.active = (b.dataset.tab === name) ? 'true' : 'false');
-      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    const openSet = new Set([1]);
+
+    function promptFor(v) {
+      return `I just dropped raw footage inside 2027 Content/January/00_Raw_Drop_Folders/${v.folder}. Read JANUARY_2027_VIDEO_EDITING_PLAYBOOK.md and BRAND_SYSTEM.md v3.9, follow Video ${String(v.num).padStart(2,'0')}'s blueprint, show me still approval frames first, and auto-sort all finished outputs into 01_Primary_Videos, 02_Short_Cutdowns, 03_Carousels_and_PDFs, and 04_Platform_Copy.`;
     }
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => openTab(btn.dataset.tab)));
-    document.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => openTab(btn.dataset.jump)));
 
-    // Intros
-    const introList = document.getElementById('intro-list');
-    INTROS.forEach(i => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'intro-card';
-      b.innerHTML = `<div class="intro-head"><span>${i.name}</span><span class="copy-pill">Copy</span></div><p class="intro-body">${i.text}</p>`;
-      b.addEventListener('click', () => copy(i.text, 'Copied!'));
-      introList.appendChild(b);
-    });
+    function renderAll() {
+      const recCount = VIDEOS.filter(v => state.recorded[v.num]).length;
+      const allDone = recCount === VIDEOS.length;
+      const pct = Math.round((recCount / VIDEOS.length) * 100);
 
-    // Videos
-    let weekFilter = 'all';
-    const openVideos = new Set(['Video 1']);
+      document.getElementById('rec-count').textContent = `${recCount} / 12 recorded`;
+      document.getElementById('rec-bar').style.width = `${pct}%`;
+      document.getElementById('rec-hint').textContent = allDone
+        ? 'All 12 recorded — Steps 2 & 3 unlocked below!'
+        : `${12 - recCount} left to unlock Steps 2 & 3`;
 
-    function renderVideos() {
-      const box = document.getElementById('video-list');
-      box.innerHTML = '';
-      VIDEOS.filter(v => weekFilter === 'all' || String(v.week) === weekFilter).forEach(v => {
-        const done = OUTPUTS.filter(o => data.posts[`${v.id}_${o.key}`]).length;
-        const expanded = openVideos.has(v.id);
-        const card = document.createElement('div');
-        card.className = 'v-card';
-        card.innerHTML = `
-          <button type="button" class="v-head" data-toggle="${v.id}">
-            <div>
-              <div class="v-meta"><strong>${v.id}</strong> · ${v.day} · ${v.len}</div>
-              <div class="v-title">${v.title}</div>
+      document.getElementById('done-banner').innerHTML = allDone
+        ? `<div class="banner-done"><strong>All 12 videos recorded.</strong>Scroll down — your editing prompts and balanced posting checklist are now unlocked.</div>`
+        : '';
+
+      // Render 12 videos grouped by week
+      const wrap = document.getElementById('videos-wrap');
+      wrap.innerHTML = '';
+      const weeks = ['Week 1 · 3 Videos', 'Week 2 · 3 Videos', 'Week 3 · 3 Videos', 'Week 4 · 3 Videos'];
+
+      weeks.forEach(weekName => {
+        const h = document.createElement('div');
+        h.className = 'week-label';
+        h.textContent = weekName;
+        wrap.appendChild(h);
+
+        VIDEOS.filter(v => v.week === weekName).forEach(v => {
+          const isRec = !!state.recorded[v.num];
+          const isOpen = openSet.has(v.num);
+          const card = document.createElement('div');
+          card.className = `v-card${isRec ? ' recorded' : ''}`;
+          card.innerHTML = `
+            <div class="v-row">
+              <input class="v-check" type="checkbox" aria-label="Mark Video ${v.num} recorded" data-rec="${v.num}" ${isRec ? 'checked' : ''} />
+              <button class="v-toggle" type="button" data-open="${v.num}">
+                <div class="v-meta">VIDEO ${String(v.num).padStart(2,'0')} · ${v.len}${isRec ? ' · RECORDED' : ''}</div>
+                <div class="v-title">${v.title}</div>
+              </button>
+              <span class="v-chevron">${isOpen ? '▲' : '▼'}</span>
             </div>
-            <span class="v-badge">${done} / 4 done ${expanded ? '▲' : '▼'}</span>
-          </button>
-          <div class="v-body ${expanded ? '' : 'hidden'}">
-            <div><div class="field-title">What this video is about</div><div>${v.about}</div></div>
-            <div><div class="field-title">First sentence to say</div><div class="quote">${v.firstLine}</div></div>
-            <div><div class="field-title">What to record on your phone</div><div>${v.film}</div></div>
-            <div><div class="field-title">What to tell people at the end</div><div>${v.ending}</div></div>
-            <div>
-              <div class="field-title">Check off each piece when posted</div>
-              <div class="grid-2" style="margin-top:6px;">
-                ${OUTPUTS.map(o => {
-                  const key = `${v.id}_${o.key}`;
-                  const checked = !!data.posts[key];
-                  return `<label class="check-row"><input type="checkbox" data-post="${key}" ${checked ? 'checked' : ''} /><span class="${checked ? 'done' : ''}">${o.label}</span></label>`;
+            <div class="v-body ${isOpen ? '' : 'hidden'}">
+              <div>
+                <div class="lbl">Read This Script</div>
+                <div class="script-box">${v.script}</div>
+              </div>
+              <div>
+                <div class="lbl">What To Film</div>
+                <div class="shot-box">${v.shots}</div>
+              </div>
+              <div class="row-actions">
+                <button class="btn" type="button" data-copy-script="${v.num}">Copy Script</button>
+                <button class="btn ${isRec ? 'btn-sage' : 'btn-primary'}" type="button" data-mark-btn="${v.num}">${isRec ? 'Recorded ✓' : 'Mark as Recorded'}</button>
+              </div>
+            </div>
+          `;
+          wrap.appendChild(card);
+        });
+      });
+
+      wrap.querySelectorAll('[data-rec]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const n = Number(cb.dataset.rec);
+          state.recorded[n] = cb.checked;
+          if (cb.checked) {
+            openSet.delete(n);
+            const next = VIDEOS.find(x => !state.recorded[x.num]);
+            if (next) openSet.add(next.num);
+          }
+          save();
+        });
+      });
+
+      wrap.querySelectorAll('[data-mark-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const n = Number(btn.dataset.markBtn);
+          const nextVal = !state.recorded[n];
+          state.recorded[n] = nextVal;
+          if (nextVal) {
+            openSet.delete(n);
+            const next = VIDEOS.find(x => !state.recorded[x.num]);
+            if (next) openSet.add(next.num);
+          }
+          save();
+        });
+      });
+
+      wrap.querySelectorAll('[data-open]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const n = Number(btn.dataset.open);
+          if (openSet.has(n)) openSet.delete(n); else openSet.add(n);
+          renderAll();
+        });
+      });
+
+      wrap.querySelectorAll('[data-copy-script]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = VIDEOS.find(x => x.num === Number(btn.dataset.copyScript));
+          if (v) copy(v.script, `Video ${v.num} script copied`);
+        });
+      });
+
+      // Next Stages (LOCKED until all 12 recorded)
+      const nextEl = document.getElementById('next-stages');
+      if (!allDone) {
+        nextEl.innerHTML = `
+          <div class="locked-wrap">
+            <div class="locked-card">
+              <div>
+                <div class="locked-title">Step 2 · Drop Footage &amp; Copy Editing Prompts</div>
+                <div class="locked-sub">Exact Drive drop folders + 1-tap prompt for your editing AI</div>
+              </div>
+              <span class="lock-pill">Unlocks at 12/12</span>
+            </div>
+            <div class="locked-card">
+              <div>
+                <div class="locked-title">Step 3 · Balanced Posting Plan (IG, FB, LinkedIn, X)</div>
+                <div class="locked-sub">Mixes main videos, carousels &amp; short clips across January</div>
+              </div>
+              <span class="lock-pill">Unlocks at 12/12</span>
+            </div>
+          </div>
+        `;
+      } else {
+        nextEl.innerHTML = `
+          <div class="unlocked-section">
+            <div class="unlocked-card">
+              <span class="step-tag">Step 2 of 3 · Unlocked</span>
+              <h2>Send Footage To Your Editing AI</h2>
+              <p>Drop each raw video into its folder inside <strong>2027 Content/January/00_Raw_Drop_Folders/</strong>, then tap <strong>Copy Prompt</strong> and paste into your editing chat.</p>
+              <div class="mini-grid">
+                ${VIDEOS.map(v => `
+                  <div class="mini-item">
+                    <div style="min-width:0;">
+                      <strong style="display:block;">Video ${String(v.num).padStart(2,'0')} · ${v.title}</strong>
+                      <span style="font-family:var(--mono); font-size:11px; color:var(--muted);">${v.folder}</span>
+                    </div>
+                    <button class="btn" type="button" data-copy-prompt="${v.num}">Copy Prompt</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="unlocked-card">
+              <span class="step-tag">Step 3 of 3 · Unlocked</span>
+              <h2>Balanced January Posting Rhythm</h2>
+              <p>Mix your formats every week instead of dumping all videos first: each video becomes a main video, a carousel + LinkedIn PDF, a short clip, and platform captions.</p>
+              <div class="mini-grid">
+                ${VIDEOS.map(v => {
+                  const done = !!state.posted[v.num];
+                  return `<label class="check-label"><input type="checkbox" data-post="${v.num}" ${done ? 'checked' : ''} /><span class="${done ? 'done' : ''}"><strong>Video ${String(v.num).padStart(2,'0')}:</strong> ${v.title} (all 4 pieces posted)</span></label>`;
                 }).join('')}
               </div>
             </div>
-            <div><button class="btn-ghost" type="button" data-use="${v.id}">Open Editing Prompt for ${v.id} →</button></div>
           </div>
         `;
-        box.appendChild(card);
-      });
 
-      box.querySelectorAll('[data-toggle]').forEach(el => {
-        el.addEventListener('click', () => {
-          const id = el.dataset.toggle;
-          if (openVideos.has(id)) openVideos.delete(id); else openVideos.add(id);
-          renderVideos();
+        nextEl.querySelectorAll('[data-copy-prompt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const v = VIDEOS.find(x => x.num === Number(btn.dataset.copyPrompt));
+            if (v) copy(promptFor(v), `Video ${v.num} editing prompt copied`);
+          });
         });
-      });
 
-      box.querySelectorAll('[data-post]').forEach(cb => {
-        cb.addEventListener('change', () => {
-          data.posts[cb.dataset.post] = cb.checked;
-          persist();
-          renderVideos();
+        nextEl.querySelectorAll('[data-post]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            state.posted[Number(cb.dataset.post)] = cb.checked;
+            save();
+          });
         });
-      });
-
-      box.querySelectorAll('[data-use]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.getElementById('prompt-select').value = btn.dataset.use;
-          const v = VIDEOS.find(x => x.id === btn.dataset.use);
-          if (v) document.getElementById('prompt-folder').value = v.folder;
-          updatePrompt();
-          openTab('prompt');
-        });
-      });
+      }
     }
 
-    document.querySelectorAll('[data-week]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        weekFilter = btn.dataset.week;
-        document.querySelectorAll('[data-week]').forEach(b => b.dataset.active = (b === btn) ? 'true' : 'false');
-        renderVideos();
-      });
-    });
-
-    // Prompt
-    const pSel = document.getElementById('prompt-select');
-    VIDEOS.forEach(v => {
-      const opt = document.createElement('option');
-      opt.value = v.id;
-      opt.textContent = `${v.id} — ${v.title}`;
-      pSel.appendChild(opt);
-    });
-    document.getElementById('prompt-folder').value = VIDEOS[0].folder;
-
-    function updatePrompt() {
-      const v = VIDEOS.find(x => x.id === pSel.value) || VIDEOS[0];
-      const folder = document.getElementById('prompt-folder').value.trim() || v.folder;
-      document.getElementById('prompt-text').textContent =
-`I just dropped raw footage for "${v.title}" into 01_Inbox/Raw_Footage/${folder}.
-
-Please read my brand rules first (MASTER_RULES.md, BRAND_SYSTEM.md, and hezekiah/Personal Content/personal_content_master_log.md) and edit this using my v3.9 Warm Daylight Studio style.
-
-Video details:
-- Title: ${v.id} — ${v.title}
-- Target length: ${v.len}
-- About: ${v.about}
-- Ending / Call to action: ${v.ending}
-
-Please create ALL 4 pieces from this one video:
-1. Main 9:16 vertical video + .srt caption file.
-2. One short 25–35 second clip (best takeaway or alternate hook) for Trial Reels / X.
-3. A matching 4:5 carousel (4–6 clean slides) as PNGs + 1 combined PDF for LinkedIn.
-4. Ready-to-post captions for Instagram, Facebook, LinkedIn, and X (calm, human tone — no hype or AI clichés).
-
-Before rendering the full video, show me still preview frames to approve first.`;
-    }
-
-    pSel.addEventListener('change', () => {
-      const v = VIDEOS.find(x => x.id === pSel.value);
-      if (v) document.getElementById('prompt-folder').value = v.folder;
-      updatePrompt();
-    });
-    document.getElementById('prompt-folder').addEventListener('input', updatePrompt);
-    document.getElementById('copy-prompt-btn').addEventListener('click', () => {
-      copy(document.getElementById('prompt-text').textContent, 'Prompt copied!');
-    });
-
-    // Todos
-    function renderTodos() {
-      const wrap = document.getElementById('todo-groups');
-      wrap.innerHTML = '';
-      TODOS.forEach(g => {
-        const done = g.items.filter((_, i) => data.todos[`${g.id}_${i}`]).length;
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-            <h3 style="margin:0;">${g.title}</h3>
-            <span class="v-badge">${done}/${g.items.length}</span>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            ${g.items.map((item, i) => {
-              const k = `${g.id}_${i}`;
-              const checked = !!data.todos[k];
-              return `<label class="check-row"><input type="checkbox" data-todo="${k}" ${checked ? 'checked' : ''} /><span class="${checked ? 'done' : ''}">${item}</span></label>`;
-            }).join('')}
-          </div>
-        `;
-        wrap.appendChild(card);
-      });
-      wrap.querySelectorAll('[data-todo]').forEach(cb => {
-        cb.addEventListener('change', () => {
-          data.todos[cb.dataset.todo] = cb.checked;
-          persist();
-          renderTodos();
-        });
-      });
-    }
-
-    document.getElementById('reset-btn').addEventListener('click', () => {
-      data = { posts: {}, todos: {} };
-      persist();
-      renderVideos();
-      renderTodos();
-      toast('All ticks cleared');
-    });
-
-    function refreshCounts() {
-      const totalP = VIDEOS.length * OUTPUTS.length;
-      const doneP = VIDEOS.reduce((a, v) => a + OUTPUTS.filter(o => data.posts[`${v.id}_${o.key}`]).length, 0);
-      const pct = Math.round((doneP / totalP) * 100);
-      document.getElementById('stat-posts').textContent = `${doneP} / ${totalP}`;
-      document.getElementById('jan-pct').textContent = `${pct}% done`;
-      document.getElementById('jan-bar').style.width = `${pct}%`;
-
-      const totalT = TODOS.reduce((a, g) => a + g.items.length, 0);
-      const doneT = TODOS.reduce((a, g) => a + g.items.filter((_, i) => data.todos[`${g.id}_${i}`]).length, 0);
-      document.getElementById('stat-todo').textContent = `${doneT} / ${totalT}`;
-    }
-
-    renderVideos();
-    updatePrompt();
-    renderTodos();
-    refreshCounts();
+    renderAll();
   </script>
 </body>
 </html>
